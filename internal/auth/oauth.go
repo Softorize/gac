@@ -16,11 +16,12 @@ import (
 	"golang.org/x/oauth2/google"
 )
 
-// OAuth client credentials. Set at build time via ldflags or at runtime via
-// environment variables GAC_CLIENT_ID and GAC_CLIENT_SECRET.
+// OAuth client credentials. Embedded for end-user convenience (standard practice
+// for Desktop/installed app OAuth - these are not truly secret per Google's docs).
+// Can be overridden at build time via ldflags or at runtime via environment variables.
 var (
-	oauthClientID     = ""
-	oauthClientSecret = ""
+	oauthClientID     = "944817104623-sc3cki3mh7ma5gerktej66fu3820de3h.apps.googleusercontent.com"
+	oauthClientSecret = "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"
 )
 
 const redirectURI = "http://localhost:%d"
