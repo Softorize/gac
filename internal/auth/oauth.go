@@ -23,7 +23,7 @@ var (
 	oauthClientSecret = ""
 )
 
-const redirectURI = "http://localhost:%d/callback"
+const redirectURI = "http://localhost:%d"
 
 // resolveCredentials returns the OAuth client ID and secret, checking
 // build-time vars first, then environment variables.
@@ -92,7 +92,7 @@ func BrowserLogin(port int, scopes []string) (*oauth2.Token, error) {
 	errCh := make(chan error, 1)
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/callback", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("state") != state {
 			errCh <- fmt.Errorf("state mismatch")
 			http.Error(w, "State mismatch", http.StatusBadRequest)
